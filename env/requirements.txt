@@ -33,8 +33,7 @@ tomli>=2.0; python_version < "3.11"
 dipy>=1.12.0
 
 # ============================================================
-# OPTIONAL — full-mode dense displacement registration
-# Falls back to scipy rigid registration if absent.
+# OPTIONAL — PyTorch, used for GPU detection
 # Install with CUDA support separately (see header note).
 # ============================================================
 # torch>=2.0

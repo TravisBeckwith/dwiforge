@@ -65,9 +65,6 @@ STAGE CONTROL
   --rerun                   Ignore all checkpoints, reprocess everything
 
 PROCESSING OPTIONS
-  --ml-method <method>      Registration method: auto synthmorph ants
-  --ml-quick-mode           Fast scipy registration (default)
-  --ml-full-mode            PyTorch dense field registration
   --cleanup <tier>          Remove intermediates: 0=keep 1 2 3 4=all (default: 0)
   --no-gpu                  Disable GPU even if available
   --threads <n>             OpenMP threads (default: all cores)
@@ -113,11 +110,9 @@ ARG_FREESURFER=""
 ARG_LOGS=""
 ARG_QC=""
 ARG_SUBJECTS_FILE=""
-ARG_ML_METHOD=""
 ARG_CLEANUP=""
 ARG_THREADS=""
 ARG_PARALLEL=""
-ARG_ML_QUICK=""
 ARG_NO_GPU=false
 ARG_DRY_RUN=false
 ARG_RESUME=true       # default: skip completed
@@ -153,9 +148,6 @@ _parse_args() {
             --rerun-stage)      ARG_RERUN_STAGES+=("$2"); shift 2 ;;
             --resume)           ARG_RESUME=true; shift ;;
             --rerun)            ARG_RERUN=true; ARG_RESUME=false; shift ;;
-            --ml-method)        ARG_ML_METHOD="$2"; shift 2 ;;
-            --ml-quick-mode)    ARG_ML_QUICK=true; shift ;;
-            --ml-full-mode)     ARG_ML_QUICK=false; shift ;;
             --cleanup)          ARG_CLEANUP="$2"; shift 2 ;;
             --no-gpu)           ARG_NO_GPU=true; shift ;;
             --threads)          ARG_THREADS="$2"; shift 2 ;;
@@ -185,17 +177,11 @@ _load_config() {
     [[ -n "$ARG_FREESURFER" ]]  && parse_args+=(--freesurfer "$ARG_FREESURFER")
     [[ -n "$ARG_LOGS" ]]        && parse_args+=(--logs "$ARG_LOGS")
     [[ -n "$ARG_QC" ]]          && parse_args+=(--qc "$ARG_QC")
-    [[ -n "$ARG_ML_METHOD" ]]   && parse_args+=(--ml-method "$ARG_ML_METHOD")
     [[ -n "$ARG_CLEANUP" ]]     && parse_args+=(--cleanup-tier "$ARG_CLEANUP")
     [[ -n "$ARG_THREADS" ]]     && parse_args+=(--omp-threads "$ARG_THREADS")
     [[ -n "$ARG_PARALLEL" ]]    && parse_args+=(--parallel-subjects "$ARG_PARALLEL")
     [[ "$ARG_NO_GPU" == true ]] && parse_args+=(--no-gpu)
     [[ "$ARG_CHECK_SPACE" == true ]] && parse_args+=(--check-space)
-    if [[ "$ARG_ML_QUICK" == true ]]; then
-        parse_args+=(--ml-quick-mode)
-    elif [[ "$ARG_ML_QUICK" == false ]]; then
-        parse_args+=(--ml-full-mode)
-    fi
 
     # Evaluate the exports — this populates all DWIFORGE_* variables.
     # Capture output separately from exit status: eval's own exit status
@@ -226,8 +212,6 @@ Paths:
 
 Options:
   cleanup tier: ${DWIFORGE_CLEANUP_TIER}
-  ml method:    ${DWIFORGE_ML_METHOD}
-  quick mode:   ${DWIFORGE_ML_QUICK_MODE}
   gpu:          ${DWIFORGE_USE_GPU}
   threads:      ${DWIFORGE_OMP_THREADS}
   parallel:     ${DWIFORGE_PARALLEL_SUBJECTS}
@@ -246,7 +230,6 @@ Runtime:
   GPU available:      ${GPU_AVAILABLE:-unknown}
   PyTorch available:  ${PYTORCH_AVAILABLE:-unknown}
   AMICO available:    ${AMICO_AVAILABLE:-unknown}
-  SynthMorph:         ${SYNTHMORPH_AVAILABLE:-unknown}
   Python:             ${PYTHON_EXECUTABLE}
 ═══════════════════════════════════════════════════════
 EOF

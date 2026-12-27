@@ -283,10 +283,12 @@ print(d.get('t1w_prep', {}).get('t1w_n4', '') or '')
         -t s
 
     # Step 3: Apply warp to produce undistorted b0
+    # Input is B0_LIN: the ANTs transforms were estimated after the FLIRT step.
+    # Reference is the b0 grid, so the result matches the DWI for -rpe_pair.
     antsApplyTransforms \
         -d 3 \
-        -i "$B0_DISTORTED" \
-        -r "$T1W_BRAIN" \
+        -i "$B0_LIN" \
+        -r "$B0_DISTORTED" \
         -o "$B0_SYNTHETIC" \
         -t "${LASTRESORT_DIR}/b0_nonlin_1Warp.nii.gz" \
         -t "${LASTRESORT_DIR}/b0_nonlin_0GenericAffine.mat"

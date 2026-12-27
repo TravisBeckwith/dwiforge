@@ -22,9 +22,8 @@
 
 | Package | Version | Status | Required by | Notes |
 |---|---|---|---|---|
-| numpy | >= 1.24 | CONFIRMED | denoise.py, qc_bids.py, dwi_registration.py | 1.24 minimum for DIPY 1.12 compat |
-| nibabel | >= 5.0 | CONFIRMED | denoise.py, qc_bids.py, dwi_registration.py | NIfTI I/O throughout |
-| scipy | >= 1.10 | CONFIRMED | dwi_registration.py | `ndimage.shift`, `optimize.minimize` for quick-mode registration |
+| numpy | >= 1.24 | CONFIRMED | denoise.py, qc_bids.py | 1.24 minimum for DIPY 1.12 compat |
+| nibabel | >= 5.0 | CONFIRMED | denoise.py, qc_bids.py | NIfTI I/O throughout |
 | scikit-learn | >= 1.3 | CONFIRMED | denoise.py (via DIPY patch2self) | patch2self OLS/ridge/lasso regressors |
 | tqdm | >= 4.65 | CONFIRMED | denoise.py (via DIPY patch2self) | progress display during P2S denoising |
 | tomli | >= 2.0 | CONFIRMED | scripts/parse_config.py | TOML parsing on Python < 3.11; not needed on 3.11+ |
@@ -36,7 +35,7 @@
 | Package | Version | Status | Required by | Notes |
 |---|---|---|---|---|
 | dipy | >= 1.12.0 | CONFIRMED | denoise.py | **1.12 minimum** — P2S v3 bug (PR #3631) fixed in 1.12; v3 on 1.10/1.11 returns wrong volumes |
-| torch (PyTorch) | >= 2.0 | OPTIONAL | dwi_registration.py | Full-mode dense displacement registration; falls back to scipy if absent |
+| torch (PyTorch) | >= 2.0 | OPTIONAL | lib/env_setup.sh | GPU detection |
 | torchvision | — | — | — | Not currently used; may be needed for future DL stages |
 
 ---
@@ -64,7 +63,7 @@
 |---|---|---|---|---|
 | FSL | >= 6.0.7 | PENDING | stages/01_preprocessing.sh (steps 6, 8) | eddy, topup, BET, dtifit, FLIRT, FNIRT |
 | MRtrix3 | >= 3.0.4 | CONFIRMED | stages/01_preprocessing.sh | mrconvert, mrdegibbs; dwi2mask, tckgen, tck2connectome pending |
-| FreeSurfer | >= 7.3.0 | PENDING | stages/06_connectivity.sh | recon-all; 7.3+ required for SynthMorph |
+| FreeSurfer | >= 7.3.0 | PENDING | stages/06_connectivity.sh | recon-all |
 | ANTs | >= 2.5.0 | PENDING | stages/03_refinement.sh | antsRegistration, N4BiasFieldCorrection |
 
 ### FSL tools used (current and pending)
@@ -125,7 +124,6 @@ PYTHON_EXECUTABLE=<resolved>
 GPU_AVAILABLE=true|false
 PYTORCH_AVAILABLE=true|false
 AMICO_AVAILABLE=true|false
-SYNTHMORPH_AVAILABLE=true|false
 ```
 
 ---

@@ -167,7 +167,7 @@ print("─" * 60)
 v = _ver("torch")
 if v is None:
     check(WARN, "torch (PyTorch)",
-          "not installed — full-mode registration falls back to scipy")
+          "not installed — GPU detection unavailable")
 else:
     try:
         import torch
@@ -259,10 +259,6 @@ if fs_ver:
     check(OK, "FreeSurfer (recon-all)", fs_ver[:60])
 else:
     check(WARN, "FreeSurfer", "not found — connectivity stage pending")
-
-sm = shutil.which("mri_synthmorph")
-check(OK if sm else WARN, "SynthMorph (mri_synthmorph)",
-      "available" if sm else "not found (needs FreeSurfer >= 7.3)")
 
 # ANTs
 ants_ver = _cmd_ver(["antsRegistration", "--version"])

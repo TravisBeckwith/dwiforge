@@ -16,7 +16,6 @@ DIR_WORK        (fast SSD — highest I/O pressure)
     │   ├── T1w_brain.*         BET output              TIER 2 cleanup
     │   └── T1w_reg.*           registration to DWI     TIER 2 cleanup
     ├── reg/
-    │   ├── dwi_registration.*  motion correction       TIER 2 cleanup
     │   └── field_maps.*        topup output            TIER 2 cleanup
     ├── tmp/                    scratch space            TIER 1 cleanup
     └── checkpoints/
@@ -55,7 +54,6 @@ DIR_LOGS        (external A — small, permanent)
     ├── 05_noddi.log
     ├── 06_connectivity.log
     ├── 07_qc_report.log
-    └── dwi_registration.log    Python script output
     pipeline.log                orchestrator-level log
     pipeline_final_report.txt
 
