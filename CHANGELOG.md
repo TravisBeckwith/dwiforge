@@ -5,6 +5,20 @@ and detailed bug reviews for individual features live alongside this file
 (see `CHANGES_stage11.md` for an example); this file tracks release-level
 summaries.
 
+## [Unreleased]
+
+### Fixed
+
+- Last-resort distortion correction (stage 04, Path C) dropped the FLIRT
+  alignment when applying the ANTs transforms, and wrote its b0 on the T1w
+  grid instead of the DWI b0 grid.
+
+### Removed
+
+- The unused `--ml-method`, `--ml-quick-mode` and `--ml-full-mode` options,
+  their `dwiforge.toml` settings and the SynthMorph availability checks.
+  No stage read them.
+
 ## [2.1] — 2026-07-31
 
 ### Fixed

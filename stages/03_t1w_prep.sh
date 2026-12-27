@@ -3,7 +3,7 @@
 # =============================================================================
 # Prepares the T1w structural image for use by downstream stages:
 #   Stage 03: epi_correction.sh  (Synb0 requires skull-stripped + N4 T1w)
-#   Stage 06: connectivity.sh    (recon-all / SynthMorph registration)
+#   Stage 06: connectivity.sh    (recon-all / registration)
 #
 # Steps:
 #   1. Reorient T1w to standard (fslreorient2std)

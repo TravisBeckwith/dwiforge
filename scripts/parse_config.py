@@ -135,8 +135,6 @@ _OPTION_DEFAULTS = {
     "gnc_coeff_file":        "",
     "connectome_stats_mode":       "matrix",
     "connectome_stats_delta_frac": 0.5,
-    "ml_method":             "auto",
-    "ml_quick_mode":         True,
     "use_gpu":               True,
     "omp_threads":           0,
     "min_free_gb_work":      20,
@@ -157,8 +155,6 @@ _SLURM_DEFAULTS = {
     "venv_path":         "",
     "extra_directives":  "",
 }
-
-_VALID_ML_METHODS = {"auto", "synthmorph", "ants"}
 
 
 def _die(msg: str) -> None:
@@ -238,14 +234,6 @@ def resolve_options(
                     _die(f"Environment variable {env_key} must be an integer, got: {raw!r}")
             else:
                 resolved[key] = raw
-
-    # Validate ml_method
-    ml = resolved["ml_method"]
-    if ml not in _VALID_ML_METHODS:
-        _die(
-            f"[options].ml_method must be one of: "
-            f"{', '.join(sorted(_VALID_ML_METHODS))}. Got: {ml!r}"
-        )
 
     # Auto-detect omp_threads
     if resolved["omp_threads"] == 0:
@@ -382,7 +370,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     # Key option overrides (most commonly needed on CLI)
     og = p.add_argument_group("option overrides")
-    og.add_argument("--ml-method", choices=sorted(_VALID_ML_METHODS))
     og.add_argument("--cleanup-tier", type=int, choices=range(5))
     og.add_argument("--omp-threads", type=int, metavar="N")
     og.add_argument("--parallel-subjects", type=int, metavar="N")
@@ -390,12 +377,6 @@ def build_parser() -> argparse.ArgumentParser:
                     action="store_true", default=None)
     og.add_argument("--no-gpu", dest="use_gpu",
                     action="store_false")
-    og.add_argument("--ml-quick-mode", dest="ml_quick_mode",
-                    action="store_true", default=None,
-                    help="Use fast approximate registration (default)")
-    og.add_argument("--ml-full-mode", dest="ml_quick_mode",
-                    action="store_false",
-                    help="Use full dense displacement registration")
 
     return p
 
@@ -426,8 +407,6 @@ def main() -> None:
             path_overrides[key] = val
 
     option_overrides: dict[str, Any] = {}
-    if args.ml_method is not None:
-        option_overrides["ml_method"] = args.ml_method
     if args.cleanup_tier is not None:
         option_overrides["cleanup_tier"] = args.cleanup_tier
     if args.omp_threads is not None:
@@ -436,8 +415,6 @@ def main() -> None:
         option_overrides["parallel_subjects"] = args.parallel_subjects
     if args.use_gpu is not None:
         option_overrides["use_gpu"] = args.use_gpu
-    if args.ml_quick_mode is not None:
-        option_overrides["ml_quick_mode"] = args.ml_quick_mode
 
     # --- Resolve ---
     paths   = resolve_paths(toml_paths, os.environ, path_overrides)

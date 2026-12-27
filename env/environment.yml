@@ -43,7 +43,7 @@ dependencies:
   # ── QC report plotting ──────────────────────────────────────
   - matplotlib>=3.7
 
-  # ── PyTorch — optional, for full-mode registration ──────────
+  # ── PyTorch — optional, for GPU detection ──────────
   # CPU-only version:
   # - pytorch>=2.0
   # - cpuonly

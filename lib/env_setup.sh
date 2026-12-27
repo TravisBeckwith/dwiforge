@@ -9,7 +9,6 @@
 #   GPU_AVAILABLE       true/false
 #   PYTORCH_AVAILABLE   true/false
 #   AMICO_AVAILABLE     true/false
-#   SYNTHMORPH_AVAILABLE true/false
 
 # ---------------------------------------------------------------------------
 # Python environment
@@ -115,7 +114,7 @@ setup_freesurfer() {
         set -e -u
         log "DEBUG" "FreeSurfer: ${FREESURFER_HOME}"
     else
-        log "WARN" "FreeSurfer not found at ${FREESURFER_HOME} — connectivity and SynthMorph stages will fail"
+        log "WARN" "FreeSurfer not found at ${FREESURFER_HOME} — connectivity stages will fail"
     fi
 }
 
@@ -321,20 +320,11 @@ check_ml_dependencies() {
         log "WARN" "Install with: pip install dmri-amico"
     fi
 
-    # SynthMorph (via FreeSurfer mri_synthmorph)
-    if command -v mri_synthmorph >/dev/null 2>&1; then
-        export SYNTHMORPH_AVAILABLE=true
-        log "DEBUG" "SynthMorph: available"
-    else
-        export SYNTHMORPH_AVAILABLE=false
-        log "DEBUG" "SynthMorph: not available (needs FreeSurfer 7.3+)"
-    fi
-
-    # scipy (for registration fallback)
+    # scipy
     if "${PYTHON_EXECUTABLE}" -c "import scipy" >/dev/null 2>&1; then
         log "DEBUG" "scipy: available"
     else
-        log "WARN" "scipy not found — registration quick mode unavailable"
+        log "WARN" "scipy not found — Python stages will fail"
         log "WARN" "Install with: pip install scipy"
     fi
 }

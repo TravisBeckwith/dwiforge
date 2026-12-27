@@ -29,7 +29,7 @@ export DWIFORGE_DEPS_DIR="${DWIFORGE_DEPS_DIR:-/opt/dwiforge/deps}"
 if [[ ! -f "${FS_LICENSE:-/opt/freesurfer/license.txt}" ]]; then
     echo "WARNING: FreeSurfer license not found at ${FS_LICENSE:-/opt/freesurfer/license.txt}"
     echo "         Mount it with: -v /path/to/license.txt:/opt/freesurfer/license.txt:ro"
-    echo "         FreeSurfer-dependent stages (recon-all, SynthMorph) will fail."
+    echo "         FreeSurfer-dependent stages (recon-all) will fail."
 fi
 
 # MRtrix3Tissue — explicit path export for stage 09 (ss3t_csd_beta1, responsemean)

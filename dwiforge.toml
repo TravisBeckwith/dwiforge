@@ -4,7 +4,7 @@
 # if not set, following BIDS derivatives conventions.
 #
 # Resolution order for every value:
-#   1. CLI flag (--dir-work, --ml-method, etc.)
+#   1. CLI flag (--dir-work, --use-gpu, etc.)
 #   2. This file
 #   3. Environment variable (DWIFORGE_DIR_WORK, etc.)
 #   4. Derived default (based on source path)
@@ -147,18 +147,7 @@ connectome_stats_mode = "matrix"
 # 0.5 is a common default; lower it for very sparse matrices.
 connectome_stats_delta_frac = 0.5
 
-# ML registration method.
-# "auto"       — use SynthMorph if available, else scipy/PyTorch
-# "synthmorph" — FreeSurfer SynthMorph (requires FreeSurfer 7.3+)
-# "ants"       — enhanced ANTs registration
-ml_method     = "auto"
-
-# Registration mode.
-# true  = fast scipy rigid translation (default, no GPU required)
-# false = full PyTorch dense displacement field (slower, more accurate)
-ml_quick_mode = true
-
-# Use GPU if available (PyTorch CUDA for registration, NODDI fitting).
+# Use GPU if available (NODDI fitting).
 use_gpu = true
 
 # Number of OpenMP threads for FSL, MRtrix3, ANTs.
